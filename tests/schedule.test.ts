@@ -3,9 +3,9 @@ import { breaks, meetings, seasons } from '../src/data/schedule';
 import { isSunday, meetingForWeek, timeline } from '../src/lib/schedule';
 
 describe('schedule data', () => {
-  it('has 21 meetings numbered 1..21 in order', () => {
-    expect(meetings).toHaveLength(21);
-    expect(meetings.map((m) => m.week)).toEqual(Array.from({ length: 21 }, (_, i) => i + 1));
+  it('has 19 meetings numbered 1..19 in order', () => {
+    expect(meetings).toHaveLength(19);
+    expect(meetings.map((m) => m.week)).toEqual(Array.from({ length: 19 }, (_, i) => i + 1));
   });
 
   it('has strictly increasing dates', () => {
@@ -26,7 +26,7 @@ describe('schedule data', () => {
 
   it('assigns a presenter to every meeting from week 2 on', () => {
     const assigned = meetings.filter((m) => m.week >= 2);
-    expect(assigned).toHaveLength(20);
+    expect(assigned).toHaveLength(18);
     for (const m of assigned) expect(m.presenter, `week ${m.week}`).toBeTruthy();
   });
 
