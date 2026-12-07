@@ -40,8 +40,8 @@ describe('timeline', () => {
   const entries = timeline(meetings, breaks);
   const dateOf = (e: (typeof entries)[number]) => (e.kind === 'meeting' ? e.meeting.date : e.break.date);
 
-  it('merges meetings and breaks into 22 entries sorted by date', () => {
-    expect(entries).toHaveLength(22);
+  it('merges meetings and breaks into 24 entries sorted by date', () => {
+    expect(entries).toHaveLength(24);
     const dates = entries.map(dateOf);
     expect(dates).toEqual([...dates].sort());
   });
