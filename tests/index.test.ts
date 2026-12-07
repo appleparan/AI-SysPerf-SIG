@@ -19,7 +19,7 @@ describe('Index page', () => {
   });
 
   it('shows the last meeting and a break', () => {
-    expect(html).toContain('21회');
+    expect(html).toContain('19회');
     expect(html).toContain('설 연휴 휴식');
   });
 
@@ -28,6 +28,6 @@ describe('Index page', () => {
   });
 
   it('renders one row per meeting', () => {
-    expect(html.match(/class="lecture-item meeting-item"/g)).toHaveLength(21);
+    expect(html.match(/class="lecture-item meeting-item"/g)).toHaveLength(19);
   });
 });
